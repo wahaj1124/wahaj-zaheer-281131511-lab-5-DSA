@@ -1,0 +1,98 @@
+class Stack:
+    def __init__(self):
+        self.i = []
+    def push(self, item):
+        self.i.append(item)
+    def pop(self):
+        if self.is_empty():
+            return "Stack is empty! Cannot pop."
+        return self.i.pop()
+    def peek(self):
+        if self.is_empty():
+            return "Stack is empty! Nothing to peek."
+        return self.i[-1]
+    def is_empty(self):
+        return len(self.i) == 0
+    def size(self):
+        return len(self.i)
+
+if __name__ == "__main__":
+    stack = Stack()
+    stack.push(20)
+    stack.push(30)
+    stack.push(40)
+    print("upper element:", stack.peek())
+    print("Pop:", stack.pop())
+    print("Pop", stack.pop())
+    print("Current size:", stack.size())
+    print("stack empty?", stack.is_empty())
+    print("Pop:", stack.pop())
+
+class Queue:
+    def __init__(self):
+        self.items = []
+    def enqueue(self, item):    
+        self.items.append(item)
+    def dequeue(self):
+        if self.is_empty():
+            return "Queue is empty! Cannot dequeue."
+        return self.items.pop(0)
+    def front(self):
+        if self.is_empty():
+            return "Queue is empty! Nothing at front."
+        return self.items[0]
+    def is_empty(self):
+        return len(self.items) == 0
+    def size(self):
+        return len(self.items)
+    
+
+if __name__ == "__main__":
+    queue = Queue()
+    queue.enqueue(10)
+    queue.enqueue(25)
+    queue.enqueue(35)
+    print("Front element:", queue.front())
+    print("Dequeue:", queue.dequeue())
+    print("Dequeue:", queue.dequeue())
+    print("Current size:", queue.size())
+    print(" queue empty?", queue.is_empty())
+    print("Dequeue", queue.dequeue())
+
+class Stack:
+    def __init__(self):
+        self.items = []
+    def push(self, item):
+        self.items.append(item)
+    def pop(self):
+        if self.is_empty():
+            return "Stack is empty! Cannot pop."
+        return self.items.pop()
+    def is_empty(self):
+        return len(self.items) == 0
+
+def reverse_string(input_string):
+    stack = Stack()
+    for char in input_string:
+        stack.push(char)
+        reversed_str = ""
+    while not stack.is_empty():
+        reversed_str += stack.pop()
+    return reversed_str
+
+if __name__ == "__main__":
+    test_cases = ["helo", "ali", "Stack", "125"]
+    for s in test_cases:
+        print(f"Original: {s} --> Reversed: {reverse_string(s)}")
+
+
+from Untitled-1 import Stack
+def parenthesischeck(exp):
+    stack=Stack()
+    p={'(':')','{':'}','[':']'}
+    for i in exp:
+        if i in '({[':
+            stack.push(i)
+        elif i in ']})':
+            stack.pop()
+    return stack.is_empty()
